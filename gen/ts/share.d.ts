@@ -67,6 +67,10 @@ export interface ShareFileResp {
 
 /** ==================== 获取分享 ==================== */
 export interface GetShareReq {
+  /**
+ * 取件码经 query 传递（contracts#46）：路由模板是 "/share/select/"（无 {code} 段），
+ * 此前 (api.path = "code") 会让按 OpenAPI 生成的客户端发出 /share/select/<code> ⇒ 404。
+ */
   code: string;
   /**
  * 取件密码经请求头传递（2026-10-16 拍板「一步到位」）：query 形态有访问日志/

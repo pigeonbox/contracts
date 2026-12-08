@@ -68,7 +68,9 @@ struct ShareFileResp {
 // ==================== 获取分享 ====================
 
 struct GetShareReq {
-    1: required string code     (api.path = "code"),
+    // 取件码经 query 传递（contracts#46）：路由模板是 "/share/select/"（无 {code} 段），
+    // 此前 (api.path = "code") 会让按 OpenAPI 生成的客户端发出 /share/select/<code> ⇒ 404。
+    1: required string code     (api.query = "code"),
     // 取件密码经请求头传递（2026-10-16 拍板「一步到位」）：query 形态有访问日志/
     // 浏览器历史/Referer 泄漏面，与 /share/download 停收 ?password= 同批收敛
     2: optional string password (api.header = "X-Share-Password"),
