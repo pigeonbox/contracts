@@ -4,6 +4,10 @@ on:
   push:
     tags: ["v*"]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -17,6 +21,7 @@ jobs:
     # (不一致即红),不再用 --allow-same-version 静默改写掩盖「改了 IDL 忘抬
     # package.json」。
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       # 与 ci.yml 同口径:显式 auto 覆盖 setup-go 强制的 GOTOOLCHAIN=local
       GOTOOLCHAIN: auto
